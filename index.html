@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Recycle Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a href="index.html" class="brand">
+          <span class="mark">♻</span> eco recycle
+        </a>
+        <div class="owner">Welcome, <span id="userName">Resident</span></div>
+        <button id="signOut" class="text-button" type="button">Sign out</button>
+      </header>
+
+      <main class="page-grid">
+        <section class="panel hero-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">YOUR ECO WALLET</p>
+              <h2>Make impact. Get rewarded.</h2>
+              <p class="hero-subtitle">Every pickup you record turns everyday waste into measurable change.</p>
+            </div>
+            <span class="points">2,480 points</span>
+          </div>
+
+          <div class="cash-balance">
+            <div>
+              <span>Available balance</span>
+              <strong>₦24,800</strong>
+              <small>Updated 5 minutes ago</small>
+            </div>
+            <div class="balance-state">Healthy status</div>
+          </div>
+
+          <div class="wallet-progress">
+            <div><span>Next reward unlock</span><strong>320 pts to go</strong></div>
+            <div class="progress-track"><i></i></div>
+          </div>
+
+          <div class="impact-box">
+            <div>
+              <p class="mini-label">This month</p>
+              <strong>72.8kg</strong>
+              <span>recycled waste</span>
+            </div>
+            <div>
+              <p class="mini-label">Carbon avoided</p>
+              <strong>214kg</strong>
+              <span>CO₂ reduced</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel side-panel">
+          <div class="panel-head compact-head">
+            <div>
+              <p class="kicker">ACTION</p>
+              <h3>Quick tasks</h3>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <a class="mini-action" href="schedule.html">Schedule pickup</a>
+            <a class="mini-action" href="rewards.html">View reward catalog</a>
+            <a class="mini-action" href="activity.html">Track recent activity</a>
+            <a class="mini-action" href="helpdesk.html">Customer care / complaints</a>
+          </div>
+        </aside>
+      </main>
+
+      <section class="dashboard-strip" aria-label="Account activity">
+        <article class="activity-card activity-featured"><span class="activity-icon">↗</span><div><p class="kicker">YOUR NEXT MOVE</p><strong>Turn your doorstep into value</strong><small>Schedule a pickup and keep your streak alive.</small></div><a class="text-button" href="schedule.html">Start</a></article>
+        <article class="activity-card"><span class="activity-number">04</span><div><p class="kicker">PICKUPS THIS MONTH</p><strong>On a four-pickup streak</strong><small>One more pickup unlocks a bonus.</small></div></article>
+        <article class="activity-card"><span class="activity-number">12</span><div><p class="kicker">COMMUNITY RANK</p><strong>Top 12% this month</strong><small>Your impact is moving the neighbourhood.</small></div></article>
+      </section>
+
+      <section class="grid dashboard-grid">
+        <div class="panel form-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">NEW SUBMISSION</p>
+              <h2>Record waste pickup</h2>
+            </div>
+            <span class="status">Operational</span>
+          </div>
+
+          <form id="submissionForm">
+            <div class="input-grid">
+              <label>
+                Material type
+                <select id="material" required>
+                  <option value="Plastic">Plastic</option>
+                  <option value="Paper & cardboard">Paper & cardboard</option>
+                  <option value="Metal">Metal</option>
+                  <option value="Glass">Glass</option>
+                  <option value="E-Waste">E-Waste</option>
+                  <option value="Organic">Organic</option>
+                </select>
+              </label>
+
+              <label>
+                Estimated weight (kg)
+                <input id="weight" type="number" min="1" step="0.5" placeholder="e.g. 8.5" required />
+              </label>
+            </div>
+
+            <div class="input-grid">
+              <label>
+                State
+                <select id="state" required>
+                  <option value="">Select state</option>
+                </select>
+              </label>
+
+              <label>
+                LGA
+                <input id="lga" type="text" placeholder="E.g. Surulere" required />
+              </label>
+            </div>
+
+            <label>
+              Pickup location / area
+              <input id="area" type="text" placeholder="E.g. 12 Ojuelegba Road" required />
+            </label>
+
+            <div class="inline-actions">
+              <button id="locate" type="button" class="secondary-button">Use my location</button>
+              <span id="locationStatus" class="helper-text">Location not captured yet</span>
+            </div>
+
+            <button type="submit" class="primary-button">Submit recycling request</button>
+            <p id="submitStatus" class="status-line" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="panel reward-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">REWARDS</p>
+              <h2>Redeem your points</h2>
+            </div>
+            <span class="points">2,480 pts</span>
+          </div>
+
+          <div class="reward-options">
+            <label class="radio-row">
+              <input type="radio" name="payout" value="cash" />
+              <span>Cash payout</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="payout" value="gift" />
+              <span>Gift reward</span>
+            </label>
+          </div>
+
+          <p class="reward-hint" id="rewardHint">Choose a gift below, or select cash payout to add your bank details.</p>
+          <div class="cash-details" id="cashDetails" hidden>
+            <label>Points to redeem<input id="cashPoints" type="number" min="1" step="1" placeholder="e.g. 500" /></label>
+            <div class="input-grid">
+              <label>Bank code<input id="bankCode" type="text" inputmode="numeric" placeholder="e.g. 058" /></label>
+              <label>Account number<input id="accountNumber" type="text" inputmode="numeric" placeholder="10-digit account number" /></label>
+            </div>
+          </div>
+
+          <div class="reward-list">
+            <button type="button" class="reward" data-reward="Solar lamp">
+              <img class="reward-image" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=160&q=80" alt="Solar lamp" />
+              <span>
+                <strong>Solar lamp</strong>
+                <small>500 points</small>
+              </span>
+              <b>Gift</b>
+            </button>
+            <button type="button" class="reward" data-reward="Bicycle">
+              <img class="reward-image" src="https://images.unsplash.com/photo-1502744688674-c619d1586c9e?auto=format&fit=crop&w=160&q=80" alt="Bicycle" />
+              <span>
+                <strong>Bicycle</strong>
+                <small>1,200 points</small>
+              </span>
+              <b>Gift</b>
+            </button>
+            <button type="button" class="reward" data-reward="School kit">
+              <img class="reward-image" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=160&q=80" alt="School kit" />
+              <span>
+                <strong>School kit</strong>
+                <small>900 points</small>
+              </span>
+              <b>Gift</b>
+            </button>
+          </div>
+
+          <button id="requestReward" type="button" class="primary-button" disabled>Choose a reward first</button>
+          <p id="rewardStatus" class="status-line" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

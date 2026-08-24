@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Recycle Operations Gateway</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-page gateway-page">
+    <div class="shell auth-shell">
+      <header class="topbar auth-topbar">
+        <a class="brand" href="login.html"><span class="mark">♻</span> eco recycle<span class="brand-dot">.</span></a>
+        <span class="owner">Private operations gateway</span>
+      </header>
+      <main class="auth-layout">
+        <section class="auth-hero">
+          <p class="kicker">CONTROL CENTRE</p>
+          <h1>Keep every collection moving.</h1>
+          <p class="lede">A private workspace for verified collection staff. Your access code opens the route board, verification queue, and reward oversight tools.</p>
+          <div class="hero-stats">
+            <div><strong>Live</strong><span>dispatch visibility</span></div>
+            <div><strong>QR</strong><span>pickup verification</span></div>
+            <div><strong>24/7</strong><span>audit history</span></div>
+          </div>
+        </section>
+        <section class="panel auth-panel">
+          <p class="kicker">VERIFIED ENTRY</p>
+          <h2>Operations gateway</h2>
+          <p class="gateway-copy">Enter the admin password issued by your organisation. Staff accounts are never created from the public app.</p>
+          <form id="staffEntryForm" class="stack-form">
+            <label>Certified username<input id="staffUsername" type="email" autocomplete="username" value="admin@ecorecycle.local" required /></label>
+            <label>Admin password<input id="staffCode" type="password" autocomplete="current-password" placeholder="ECO-zahraddesuleiman-2026" required /></label>
+            <button class="primary-button wide" type="submit">Open control centre</button>
+          </form>
+          <p id="staffEntryMessage" class="auth-message" aria-live="polite"></p>
+          <a class="gateway-back" href="login.html">Return to resident access</a>
+        </section>
+      </main>
+    </div>
+    <script src="staff-entry.js"></script>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Recycle Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-page">
+    <div class="shell auth-shell">
+      <header class="topbar auth-topbar">
+        <div class="brand brand-mark">
+          <span class="mark">♻</span>
+          <span>eco recycle<span class="brand-dot">.</span></span>
+        </div>
+        <div class="owner">Waste-to-value platform</div>
+      </header>
+
+      <main class="auth-layout">
+        <section class="auth-hero">
+          <p class="kicker">SMART RECYCLING ECOSYSTEM</p>
+          <h1>Turn waste into cleaner communities and real rewards.</h1>
+          <p class="lede">Track pickups, redeem points, and manage collection activities from one responsive dashboard built for phones, tablets, and laptops.</p>
+
+          <div class="hero-stats">
+            <div>
+              <strong>12k+</strong>
+              <span>recyclers onboarded</span>
+            </div>
+            <div>
+              <strong>84%</strong>
+              <span>collection efficiency</span>
+            </div>
+            <div>
+              <strong>₦4.8m</strong>
+              <span>reward payouts processed</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel auth-panel">
+          <div class="tab-row" aria-label="Authentication tabs">
+            <button type="button" class="tab-button active" data-auth-tab="login">Sign in</button>
+            <button type="button" class="tab-button" data-auth-tab="register">Register</button>
+            <button type="button" class="tab-button" data-auth-tab="admin">Admin access</button>
+          </div>
+
+          <div id="loginPanel">
+            <form id="loginForm" class="stack-form">
+              <div class="role-row">
+                <label class="radio-pill"><input type="radio" name="loginRole" value="user" checked /> User</label>
+              </div>
+
+              <label>
+                Email address
+                <input id="loginEmail" type="email" placeholder="name@example.com" required />
+              </label>
+
+              <label>
+                Password
+                <div class="password-wrap">
+                  <input id="loginPassword" type="password" placeholder="Enter your password" required />
+                  <button type="button" class="password-toggle">Show</button>
+                </div>
+              </label>
+
+              <button type="submit" class="primary-button wide">Access dashboard</button>
+            </form>
+          </div>
+
+          <div id="registerPanel" hidden>
+            <form id="registerForm" class="stack-form">
+              <label>
+                Full name
+                <input id="registerName" type="text" placeholder="Jane Doe" required />
+              </label>
+
+              <label>
+                Organisation
+                <input id="registerOrg" type="text" placeholder="Eco Future Ltd" />
+              </label>
+
+              <label>
+                Email address
+                <input id="registerEmail" type="email" placeholder="name@example.com" required />
+              </label>
+
+              <label>
+                Password
+                <input id="registerPassword" type="password" placeholder="Create a secure password" required />
+              </label>
+
+              <label>
+                Role
+                <select id="registerRole">
+                  <option value="user">User</option>
+                </select>
+              </label>
+
+              <button type="submit" class="primary-button wide">Create account</button>
+            </form>
+          </div>
+
+          <div id="adminPanel" hidden>
+            <div class="admin-access-note"><strong>Certified admin access</strong><span>Credentials are generated for this local environment.</span></div>
+            <form id="adminLoginForm" class="stack-form">
+              <label>Certified username<input id="adminLoginEmail" type="email" autocomplete="username" required /></label>
+              <label>Generated password<div class="password-wrap"><input id="adminLoginPassword" type="password" autocomplete="current-password" required /><button type="button" class="password-toggle admin-password-toggle">Show</button></div></label>
+              <button type="submit" class="primary-button wide">Open admin panel</button>
+            </form>
+          </div>
+
+          <div id="authMessage" class="auth-message" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

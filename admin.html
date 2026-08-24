@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Recycle Admin</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell admin-shell">
+      <header class="topbar">
+        <a href="admin.html" class="brand"><span class="mark">♻</span> eco recycle admin</a>
+        <div class="owner">Operations control</div>
+        <button id="signOut" class="text-button" type="button">Sign out</button>
+      </header>
+
+      <main class="adminlayout">
+        <section class="admin-hero panel">
+          <div>
+            <p class="kicker">OPERATIONS COMMAND CENTRE</p>
+            <h1>Move more material. Miss nothing.</h1>
+            <p>One calm view for collection health, verified pickups, rewards, and field activity.</p>
+          </div>
+          <div class="live-pulse"><span></span> Live network <small id="adminClock">Updating</small></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><div><p class="kicker">LIVE OVERVIEW</p><h2>Collections summary</h2></div><span class="status">Monitoring</span></div>
+          <div class="stats-grid">
+            <div class="stat-box"><small>Pending pickups</small><strong>48</strong></div>
+            <div class="stat-box"><small>Verified today</small><strong>126</strong></div>
+            <div class="stat-box"><small>Rewards claimed</small><strong>19</strong></div>
+            <div class="stat-box"><small>Active agents</small><strong>12</strong></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><div><p class="kicker">ROUTE BOARD</p><h2>Dispatch queue</h2></div></div>
+          <ul class="queue-list">
+            <li><span>Plastic - 9.5kg</span><strong>Lagos</strong></li>
+            <li><span>Metal - 12.1kg</span><strong>Abuja</strong></li>
+            <li><span>Glass - 5.7kg</span><strong>Port Harcourt</strong></li>
+          </ul>
+        </section>
+
+        <section class="panel metrics-panel">
+          <div class="panel-head"><div><p class="kicker">TODAY AT A GLANCE</p><h2>Network health</h2></div></div>
+          <div class="metrics-grid">
+            <div class="metric-card metric-coral"><span>Collected today</span><strong>386<span>kg</span></strong><small>+18% vs yesterday</small></div>
+            <div class="metric-card metric-lime"><span>Points issued</span><strong>14.8k</strong><small>Across 126 verified items</small></div>
+            <div class="metric-card metric-blue"><span>Avg. response</span><strong>42<span>min</span></strong><small>12 min faster this week</small></div>
+            <div class="metric-card metric-ink"><span>Recovery rate</span><strong>92<span>%</span></strong><small>Target is 90%</small></div>
+          </div>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-head"><div><p class="kicker">MATERIAL SIGNAL</p><h2>What the network is recovering</h2></div><span class="status">Live mix</span></div>
+          <div class="chart-wrap"><canvas id="materialChart" aria-label="Material recovery mix pie chart"></canvas><div class="chart-total"><strong>386kg</strong><span>today</span></div></div>
+          <div class="chart-legend"><span><i class="legend-plastic"></i>Plastic <b>42%</b></span><span><i class="legend-paper"></i>Paper <b>27%</b></span><span><i class="legend-metal"></i>Metal <b>19%</b></span><span><i class="legend-other"></i>Other <b>12%</b></span></div>
+        </section>
+
+        <section class="panel flow-panel">
+          <div class="panel-head"><div><p class="kicker">COLLECTION FLOW</p><h2>From doorstep to value</h2></div><span class="points">92% on track</span></div>
+          <div class="flow-track">
+            <div class="flow-step is-done"><span>01</span><strong>Submitted</strong><small>Resident logs material</small></div>
+            <div class="flow-step is-done"><span>02</span><strong>Assigned</strong><small>Agent receives route</small></div>
+            <div class="flow-step is-active"><span>03</span><strong>Verified</strong><small>Barcode is scanned</small></div>
+            <div class="flow-step"><span>04</span><strong>Rewarded</strong><small>Points or cash released</small></div>
+          </div>
+        </section>
+
+        <section class="panel reward-requests-panel">
+          <div class="panel-head"><div><p class="kicker">REWARD DESK</p><h2>Requests awaiting review</h2></div><span class="status" id="rewardCount">0 pending</span></div>
+          <div id="rewardRequests" class="reward-requests"></div>
+        </section>
+
+        <section class="panel live-location-panel">
+          <div class="panel-head"><div><p class="kicker">FIELD PULSE</p><h2>Live user locations</h2></div><span class="status" id="locationCount">0 active</span></div>
+          <div id="liveLocations" class="live-locations"></div>
+        </section>
+
+        <section class="panel submissions-panel">
+          <div class="panel-head"><div><p class="kicker">SECURE INTAKE</p><h2>Submitted items</h2></div><span class="status">Admin only</span></div>
+          <div class="scanner-tools">
+            <label>Scan or enter pickup barcode<input id="scannerInput" type="text" placeholder="ECO-XXXXXXXXXX" autocomplete="off" /></label>
+            <div class="scanner-actions"><button id="scanBarcode" class="secondary-button" type="button">Scan with camera</button><button id="checkBarcode" class="primary-button" type="button">Find item</button></div>
+            <video id="barcodeVideo" class="barcode-video" playsinline hidden></video>
+            <p id="scannerStatus" class="status-line" aria-live="polite">Only verified operations staff can view pickup codes and locations.</p>
+          </div>
+          <div id="submissionList" class="submission-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <script src="staff.js"></script>
+  </body>
+</html>
